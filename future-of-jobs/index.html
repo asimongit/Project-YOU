@@ -44,15 +44,30 @@ p{margin:0 0 16px}
 .links{display:flex;gap:22px;font-size:13px}
 .links a{color:var(--ink);opacity:.75;text-decoration:none}.links a:hover{opacity:1}
 .left{font-size:13px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
-.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--y)}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--y);border-radius:0 3px 3px 0}
+.chap{display:none;align-items:center;gap:6px;border:0;background:rgba(22,22,22,.06);border-radius:999px;padding:0 12px;height:36px;font:500 14px Archivo,system-ui,sans-serif;color:var(--ink);cursor:pointer;max-width:56vw}
+.chap span{color:var(--soft);font-variant-numeric:tabular-nums;flex:none}
+.chap b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chap i{font-style:normal;flex:none;transition:transform .3s;line-height:1;margin-top:-6px}
+.chap[aria-expanded=true] i{transform:rotate(180deg);margin-top:6px}
+.sheet{position:absolute;top:56px;left:10px;right:10px;background:rgba(251,250,247,.97);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 20px 60px rgba(22,22,22,.18);padding:8px;max-height:calc(100svh - 80px);overflow:auto}
+.sheet ol{list-style:none;margin:0;padding:0}
+.sheet a{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.sheet a span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(22,22,22,.07);flex:none}
+.sheet a.done span{background:var(--y)}
+.sheet a.cur{background:rgba(255,214,10,.22)}
+@media(max-width:900px){.chap{display:inline-flex}}
+@media(max-width:430px){.logo b{display:none}.left{font-size:12px}}
 @media(max-width:900px){.links{display:none}}
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="15" width="70" height="70" fill="#FFD60A"/><path d="M4 24 V4 H24 M76 4 H96 V24 M96 76 V96 H76 M24 96 H4 V76" stroke="#161616" stroke-width="8" fill="none"/><text x="50" y="73" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="62" fill="#161616">Y</text></svg>Project You</a>
+    <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="15" width="70" height="70" fill="#FFD60A"/><path d="M4 24 V4 H24 M76 4 H96 V24 M96 76 V96 H76 M24 96 H4 V76" stroke="#161616" stroke-width="8" fill="none"/><text x="50" y="73" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="62" fill="#161616">Y</text></svg><b>Project You</b></a>
     <nav class="links" aria-label="Chapters"><a href="#leaving">Nobody's leaving</a><a href="#skills">What's missing</a><a href="#ai">The AI gap</a><a href="#degree">Degrees</a><a href="#fields">Your field</a><a href="#moves">Your move</a></nav>
+    <button type="button" class="chap" id="chap" aria-expanded="false" aria-controls="sheet"><span id="chapn">1/12</span> <b id="chapt">Start</b><i aria-hidden="true">⌄</i></button>
     <span class="left" id="left">8 min read</span>
   </div>
+  <div class="sheet" id="sheet" hidden><ol id="sheetlist"></ol></div>
   <i class="prog" id="prog"></i>
 </header>
 
@@ -76,6 +91,7 @@ p{margin:0 0 16px}
 .nudge::after{content:" \2193";color:#b89800}
 .idle .nudge{opacity:1;transform:translate(-50%,0)}
 @media(min-width:1280px){.side{display:block}.keep{display:flex}.nudge{display:none}}
+@media(max-width:1279px){.side{display:block;right:7px;height:46vh;pointer-events:none;opacity:.75;top:calc(50% + 26px)}.side a{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-width:1.5px}.side a span{display:none}.side a.cur{transform:scale(1.5)}}
 </style>
 <nav class="side" id="side" aria-label="Page progress"><i id="sfill"></i></nav>
 <div class="keep" aria-hidden="true"><b>Keep scrolling</b><span class="ar"></span></div>
@@ -345,6 +361,7 @@ p{margin:0 0 16px}
 .fc dd{margin:4px 0 0;font-size:16px;line-height:1.5}
 .fc dl{margin:0;display:grid;gap:14px}
 .fc .move{background:var(--paper);border-radius:18px;padding:14px 16px}
+.fcount{margin-right:auto;align-self:center;font-size:14px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
 .ctrl{display:flex;gap:10px;justify-content:flex-end;max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
 .ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(22,22,22,.08);font:600 20px Archivo,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .ctrl button:hover,.ctrl button:focus-visible{background:var(--y);outline:none}
@@ -355,7 +372,7 @@ p{margin:0 0 16px}
     <h2 class="big rv">Your job isn't disappearing. <span class="hl">The boring part of it is.</span></h2>
     <p class="lead rv" style="margin-top:26px">What's shrinking and what's growing comes from the report. The last part of each card is how I'd move across.</p>
   </div>
-  <div class="ctrl" style="margin-top:30px"><button type="button" id="prev" aria-label="Previous field">‹</button><button type="button" id="next" aria-label="Next field">›</button></div>
+  <div class="ctrl" style="margin-top:30px"><span class="fcount" id="fcount">1 of 7 · swipe</span><button type="button" id="prev" aria-label="Previous field">‹</button><button type="button" id="next" aria-label="Next field">›</button></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Fields"></div>
 </section>
 
@@ -372,7 +389,7 @@ p{margin:0 0 16px}
 .pgrid dt{font-weight:700;font-size:15px}
 .pgrid dd{margin:6px 0 0;font-size:17px;line-height:1.55}
 .pgrid .mine dt{background:var(--y);display:inline-block;padding:0 .3em;border-radius:4px}
-@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.seg{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:none}.pcard{margin:12px}}
 </style>
 <section class="sec" id="moves" style="background:#fff">
   <div class="wrap">
@@ -485,11 +502,22 @@ const sdots=[...side.querySelectorAll('a')];
 const placeDots=()=>{const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);sdots.forEach((d,i)=>d.style.top=(clamp(chaps[i][0].offsetTop/max,0,1)*100)+'%')};
 placeDots();addEventListener('resize',placeDots);addEventListener('load',placeDots);
 let idleT=0;const root=document.documentElement;
+const chapBtn=$('chap'),sheet=$('sheet');
+$('sheetlist').innerHTML=chaps.map((c,i)=>`<li><a href="#${c[0].id}" data-i="${i}"><span>${i+1}</span>${c[1]}</a></li>`).join('');
+const slinks=[...sheet.querySelectorAll('a')];
+const setSheet=o=>{sheet.hidden=!o;chapBtn.setAttribute('aria-expanded',o)};
+chapBtn.addEventListener('click',e=>{e.stopPropagation();setSheet(sheet.hidden)});
+sheet.addEventListener('click',e=>{if(e.target.closest('a'))setSheet(false)});
+document.addEventListener('click',e=>{if(!sheet.hidden&&!e.target.closest('.sheet'))setSheet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
+let lastCur=-1;
+rail.addEventListener('scroll',()=>{const i=Math.round(rail.scrollLeft/step());$('fcount').textContent=(Math.min(i,fields.length-1)+1)+' of '+fields.length+(i===0?' · swipe':'')},{passive:true});
 const frame=()=>{
   const max=document.documentElement.scrollHeight-innerHeight,pp=max>0?clamp(scrollY/max,0,1):1;
   $('sfill').style.height=(pp*100)+'%';
   let cur=0;chaps.forEach((c,i)=>{if(c[0].offsetTop<=scrollY+innerHeight*.45)cur=i});
   sdots.forEach((d,i)=>{d.classList.toggle('done',i<cur);d.classList.toggle('cur',i===cur)});
+  if(cur!==lastCur){lastCur=cur;$('chapn').textContent=(cur+1)+'/'+chaps.length;$('chapt').textContent=chaps[cur][1];slinks.forEach((a,i)=>{a.classList.toggle('done',i<cur);a.classList.toggle('cur',i===cur)})}
   root.classList.toggle('atend',pp>.97);root.classList.remove('idle');clearTimeout(idleT);
   if(pp<.97)idleT=setTimeout(()=>root.classList.add('idle'),1500);
   $('prog').style.width=(pp*100)+'%';
