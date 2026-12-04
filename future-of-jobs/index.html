@@ -336,7 +336,8 @@ p{margin:0 0 16px}
 </section>
 
 <style>
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,82vw);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,18px) 30px;scrollbar-width:none}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(360px,82vw);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,18px);padding:10px max(5vw,18px) 30px;scrollbar-width:none}
+@media(min-width:1280px){.rail,.ctrl{max-width:min(1080px,calc(100vw - 280px));margin-inline:auto}.rail{padding-inline:0;scroll-padding-inline:0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}.ctrl{padding:0}}
 .rail::-webkit-scrollbar{display:none}
 .fc{scroll-snap-align:start;background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 40px rgba(22,22,22,.06)}
 .fc h3{font-size:28px}
