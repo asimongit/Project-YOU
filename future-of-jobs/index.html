@@ -83,8 +83,9 @@ p{margin:0 0 16px}
 
 <style>
 #top{height:320vh}
-.hero{text-align:center;padding:0 max(5vw,18px)}
-.hero h1{font-size:clamp(36px,min(7.6vw,9.6vh),100px);line-height:1.12}
+.hero{text-align:center;padding:0 max(5vw,18px);max-width:1120px;margin:0 auto}
+@media(min-width:1280px){.hero,.nums,.hours,.hgrid,.deg,.tr{max-width:min(1080px,calc(100vw - 280px))!important;margin-inline:auto}}
+.hero h1{font-size:clamp(34px,min(6.2vw,9vh),86px);line-height:1.12}
 .hero .eyebrow{font-size:clamp(14px,2.2vh,19px)}
 .hero .lead{font-size:clamp(16px,2.6vh,22px)}
 .hero .ln{display:block;opacity:clamp(0,calc((var(--p,1) - var(--a)) * 7),1);transform:translateY(calc((1 - clamp(0,calc((var(--p,1) - var(--a)) * 7),1)) * 22px))}
