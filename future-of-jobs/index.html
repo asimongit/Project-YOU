@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody's Getting Hired</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE Asim talking to a friend: calm, plain, one idea per screen
+   IDEA a product launch page for a report: the story plays as you scroll
+   PICTURE giant numbers and bars that count and grow with the scroll
+   COLOUR warm white #FBFAF7, paper #F4F1EA, ink #161616, highlighter #FFD60A as the only accent; light in every theme
+   TYPE Archivo 800 display with air, Archivo 400 body
+   LAYOUT sticky full-screen scenes for the big moments, quiet sections between them */
+:root{color-scheme:light;--bg:#FBFAF7;--paper:#F4F1EA;--ink:#161616;--soft:#6B6860;--line:rgba(22,22,22,.1);--y:#FFD60A;--glass:rgba(255,255,255,.62)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+p{margin:0 0 16px}
+.hl{background:var(--y);padding:0 .14em;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.eyebrow{font-weight:700;font-size:19px;color:var(--soft);margin-bottom:14px}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.5;color:var(--soft);max-width:36em}
+.lead b{color:var(--ink);font-weight:600}
+.sec{padding:clamp(90px,14vw,170px) 0}
+.scene{position:relative}
+.stick{position:sticky;top:52px;height:calc(100svh - 52px);display:grid;place-items:center;overflow:hidden}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.src{font-size:14px;color:var(--soft);line-height:1.5}
+.static .scene{height:auto!important}.static .stick{position:relative;top:0;height:auto;padding:90px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;height:52px;background:rgba(251,250,247,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;text-decoration:none;color:var(--ink)}
+.links{display:flex;gap:22px;font-size:13px}
+.links a{color:var(--ink);opacity:.75;text-decoration:none}.links a:hover{opacity:1}
+.left{font-size:13px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--y)}
+@media(max-width:900px){.links{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="15" width="70" height="70" fill="#FFD60A"/><path d="M4 24 V4 H24 M76 4 H96 V24 M96 76 V96 H76 M24 96 H4 V76" stroke="#161616" stroke-width="8" fill="none"/><text x="50" y="73" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="62" fill="#161616">Y</text></svg>Project You</a>
+    <nav class="links" aria-label="Chapters"><a href="#leaving">Nobody's leaving</a><a href="#skills">What's missing</a><a href="#ai">The AI gap</a><a href="#degree">Degrees</a><a href="#fields">Your field</a><a href="#moves">Your move</a></nav>
+    <span class="left" id="left">8 min read</span>
+  </div>
+  <i class="prog" id="prog"></i>
+</header>
+
+<style>
+.side{position:fixed;top:50%;right:max(28px,calc((100vw - 1240px)/2));transform:translateY(-50%);z-index:25;height:min(60vh,520px);width:2px;background:rgba(22,22,22,.1);border-radius:2px;display:none}
+.side i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--y);border-radius:2px}
+.side a{position:absolute;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);border:2px solid rgba(22,22,22,.22);transition:transform .3s,background .3s,border-color .3s}
+.side a.done{background:var(--y);border-color:var(--y)}
+.side a.cur{transform:scale(1.35);border-color:var(--ink)}
+.side a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);opacity:0;transition:opacity .3s;background:rgba(251,250,247,.9);padding:3px 9px;border-radius:8px}
+.side a.cur span,.side a:hover span,.side a:focus-visible span{opacity:1}
+.keep{position:fixed;top:50%;left:max(28px,calc((100vw - 1240px)/2));transform:translateY(-50%);z-index:25;display:none;flex-direction:column;align-items:center;gap:14px;font-size:13px;font-weight:600;color:var(--soft);transition:opacity .4s}
+.keep b{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;letter-spacing:.02em}
+.keep .ar{width:2px;height:70px;background:linear-gradient(var(--y),rgba(255,214,10,0));border-radius:2px;position:relative;overflow:hidden}
+.keep .ar::after{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--y);animation:drop 1.6s ease-in infinite}
+@keyframes drop{0%{top:-10px;opacity:0}20%{opacity:1}100%{top:70px;opacity:0}}
+.idle .keep{color:var(--ink)}
+.idle .keep .ar::after{animation-duration:.9s}
+.atend .keep,.atend .nudge{opacity:0;pointer-events:none}
+.nudge{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);z-index:25;background:rgba(255,255,255,.75);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(22,22,22,.12);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;white-space:nowrap}
+.nudge::after{content:" \2193";color:#b89800}
+.idle .nudge{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1280px){.side{display:block}.keep{display:flex}.nudge{display:none}}
+</style>
+<nav class="side" id="side" aria-label="Page progress"><i id="sfill"></i></nav>
+<div class="keep" aria-hidden="true"><b>Keep scrolling</b><span class="ar"></span></div>
+<div class="nudge" aria-hidden="true">Keep scrolling, there's more</div>
+
+<style>
+#top{height:320vh}
+.hero{text-align:center;padding:0 max(5vw,18px)}
+.hero h1{font-size:clamp(36px,min(7.6vw,9.6vh),100px);line-height:1.12}
+.hero .eyebrow{font-size:clamp(14px,2.2vh,19px)}
+.hero .lead{font-size:clamp(16px,2.6vh,22px)}
+.hero .ln{display:block;opacity:clamp(0,calc((var(--p,1) - var(--a)) * 7),1);transform:translateY(calc((1 - clamp(0,calc((var(--p,1) - var(--a)) * 7),1)) * 22px))}
+.hero .ln.q{margin-top:.3em}
+.hero .by{opacity:clamp(0,calc((var(--p,1) - .72) * 6),1)}
+.glow{position:absolute;inset:auto;width:min(120vw,1400px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.55),rgba(255,214,10,0) 62%);transform:scale(calc(.3 + var(--p,1) * .9));opacity:calc(.25 + var(--p,1) * .6);z-index:-1}
+.cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:14px;color:var(--soft);opacity:calc(1 - var(--p,1) * 8)}
+.cue::after{content:"";display:block;width:1px;height:34px;background:var(--soft);margin:8px auto 0}
+</style>
+<section class="scene" id="top">
+  <div class="stick">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="hero">
+      <p class="eyebrow">The WEF Future of Jobs Report 2027, explained by Asim Aftab</p>
+      <h1><span class="ln" style="--a:-.3">Jobs are open.</span><span class="ln" style="--a:.16">Companies say they're growing.</span><span class="ln q" style="--a:.4">So why is <span class="hl">nobody getting hired?</span></span></h1>
+      <p class="lead by" style="margin:clamp(16px,3.5vh,34px) auto 0">I went through the report so you don't have to. More than 1,500 big companies told the World Economic Forum what they expect by 2032.</p>
+    </div>
+    <div class="cue">Scroll</div>
+  </div>
+</section>
+
+<style>
+.big{font-size:clamp(38px,6vw,76px);line-height:1.08}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,60px);margin-top:clamp(50px,8vw,90px);border-top:1px solid var(--line);padding-top:36px}
+.stat strong{display:block;font-size:clamp(44px,6vw,80px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.stat span{display:block;margin-top:12px;color:var(--soft);font-size:17px;line-height:1.45}
+@media(max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="leaving" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">The real reason</p>
+    <h2 class="big rv">Nobody is leaving.<br>So nobody is in a hurry <span class="hl">to fill seats.</span></h2>
+    <p class="lead rv" style="margin-top:30px">Think about your own office. When did someone last resign and get replaced within a month? <b>People are staying put, so seats don't open. And when one does, there's no pressure to fill it.</b> The report calls this a low-hire, low-fire market.</p>
+    <div class="stats">
+      <div class="stat rv"><strong>4.8%</strong><span>Unemployment worldwide. The lowest in 30 years.</span></div>
+      <div class="stat rv"><strong>1%</strong><span>Job growth a year. The slowest in 30 years outside a crisis.</span></div>
+      <div class="stat rv"><strong>49%</strong><span>Of companies still say they'll grow their teams by 2032.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#hiring{height:240vh;background:var(--bg)}
+.hgrid{width:min(1080px,100%);padding:0 max(5vw,18px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,80px);align-items:center}
+.hgrid h2{font-size:clamp(32px,4.4vw,56px)}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hb .t{height:12px;border-radius:6px;background:rgba(22,22,22,.06);overflow:hidden}
+.hb .f{height:100%;border-radius:6px;background:var(--ink);width:calc(var(--w) * clamp(0,calc((var(--p,1) - var(--s)) * 4),1))}
+.hb .f.y{background:var(--y)}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:minmax(0,1fr) 3.4em}.hb .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="scene" id="hiring">
+  <div class="stick">
+    <div class="hgrid">
+      <div>
+        <p class="eyebrow">Since 2022</p>
+        <h2>Hiring has slowed in <span class="hl">every single industry.</span></h2>
+        <p class="lead" style="margin-top:20px;font-size:19px">Hardest hit are the white-collar jobs most of us chase.</p>
+      </div>
+      <div>
+        <div id="hbars"></div>
+        <p class="src" style="margin-top:14px">Change in hiring rate, 2022 to 2025. LinkedIn data from seven countries, India included, as shared in the report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#churn{height:300vh;background:#fff}
+.nums{text-align:center;padding:0 max(5vw,18px);width:100%}
+.nums h2{font-size:clamp(30px,4.4vw,54px);margin-bottom:clamp(30px,5vw,60px)}
+.nrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);max-width:1000px;margin:0 auto}
+.n strong{display:block;font-size:clamp(46px,8vw,110px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.n span{display:block;margin-top:12px;color:var(--soft);font-size:17px}
+.n.ai strong span{display:inline;background:var(--y);border-radius:.08em;padding:0 .08em;color:var(--ink);font-size:1em;margin:0}
+.nums .after{max-width:34em;margin:clamp(30px,5vw,56px) auto 0;opacity:clamp(0,calc((var(--p,1) - .78) * 6),1)}
+@media(max-width:700px){.nrow{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+<section class="scene" id="churn">
+  <div class="stick">
+    <div class="nums">
+      <h2>AI isn't adding jobs. <span class="hl">It's moving them around.</span></h2>
+      <div class="nrow">
+        <div class="n"><strong data-c="217" data-r="0,.3">217M</strong><span>jobs created by 2032</span></div>
+        <div class="n"><strong data-c="128" data-r=".25,.55">128M</strong><span>jobs lost by 2032</span></div>
+        <div class="n ai"><strong><span data-c="0.4" data-d="1" data-r=".55,.8" data-pre="+">+0.4M</span></strong><span>what AI adds, after all that</span></div>
+      </div>
+      <p class="lead after">AI creates more jobs than anything else, and destroys more jobs than anything else. <b>The jobs move. They don't multiply.</b> And this kind of market hits first-time job seekers hardest.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.glassband{position:relative;overflow:hidden;background:var(--paper)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:50px;position:relative}
+.gc{background:var(--glass);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:30px;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:0 20px 60px rgba(22,22,22,.07)}
+.gc strong{display:block;font-size:clamp(46px,5vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.gc span{display:block;margin-top:12px;font-size:17px;line-height:1.45}
+@media(max-width:760px){.gcards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec glassband">
+  <div class="blob" style="width:520px;height:520px;background:rgba(255,214,10,.55);left:-120px;top:120px"></div>
+  <div class="blob" style="width:420px;height:420px;background:rgba(255,214,10,.4);right:-80px;bottom:-60px"></div>
+  <div class="wrap" style="position:relative">
+    <p class="eyebrow rv">So where do the jobs go?</p>
+    <h2 class="big rv">Inside first. <span class="hl">Outside, maybe.</span></h2>
+    <div class="gcards">
+      <div class="gc rv"><strong>59%</strong><span>of companies will redesign the jobs they already have.</span></div>
+      <div class="gc rv"><strong>50%</strong><span>will move their own people into new roles before looking outside.</span></div>
+      <div class="gc rv"><strong>12%</strong><span>think their usual way of hiring will be enough.</span></div>
+    </div>
+    <p class="lead rv" style="margin-top:40px">If you're outside, you're competing with someone they already know and trust. <b>Unless you have the thing they can't find.</b></p>
+  </div>
+</section>
+
+<style>
+.skb{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.4em;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.skb .t{height:12px;border-radius:6px;background:rgba(22,22,22,.06);overflow:hidden}
+.skb .f{height:100%;border-radius:6px;background:var(--ink);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.skb .f.y{background:var(--y)}
+.in .skb .f,.nojs .skb .f{width:var(--w)}
+.skb b{text-align:right;font-variant-numeric:tabular-nums}
+.easy{opacity:.55}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:30px}
+.job{padding:20px 0;border-top:1px solid var(--line)}
+.job h3{font-size:19px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px}
+.job p{margin:6px 0 0;color:var(--soft);font-size:16px;line-height:1.5}
+@media(max-width:760px){.skb{grid-template-columns:minmax(0,1fr) 3.4em}.skb .t{grid-column:1/-1;grid-row:2}.jobs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="skills" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">What companies can't find</p>
+    <h2 class="big rv">There's no shortage of people.<br><span class="hl">There's a shortage of the right mix.</span></h2>
+    <p class="lead rv" style="margin-top:28px">Notice what's not at the top? Coding. The hardest thing to find is someone who can actually use AI on real work. Then the judgment skills that never show up properly on a resume.</p>
+    <div class="rv" id="skillbars" style="margin-top:44px"></div>
+    <p class="src rv" style="margin:26px 0 4px">And the easiest skills to hire, from the same list:</p>
+    <div class="rv easy" id="easybars"></div>
+    <p class="lead rv" style="margin-top:44px">A role opens. 500 people apply. They all look the same on paper, so nobody gets picked. <b>Lots of people can do marketing, design or coding. Very few can do it with AI and good judgment on top.</b></p>
+    <h3 class="rv" style="font-size:clamp(24px,2.6vw,32px);margin-top:70px">So which jobs need these skills most?</h3>
+    <p class="src rv" style="margin-top:8px">Skills and growing jobs are both from the report. Putting them side by side is my reading.</p>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</section>
+
+<style>
+#ai{height:320vh;background:var(--bg)}
+.hours{width:min(1000px,100%);padding:0 max(5vw,18px);text-align:center}
+.hours h2{font-size:clamp(30px,4.4vw,54px)}
+.hnum{font-size:clamp(90px,17vw,220px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:clamp(24px,4vw,40px);font-variant-numeric:tabular-nums}
+.hnum small{font-size:.22em;letter-spacing:-.01em;margin-left:.15em;color:var(--soft);font-weight:600}
+.hlabel{font-size:clamp(18px,2vw,22px);font-weight:600;min-height:1.6em;margin-top:8px}
+.track{position:relative;height:6px;background:rgba(22,22,22,.08);border-radius:3px;margin:40px auto 0;max-width:760px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink)}
+.track b{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--y);box-shadow:0 0 0 6px rgba(255,214,10,.3)}
+.ticks{position:relative;max-width:760px;margin:12px auto 0;height:20px;font-size:13px;color:var(--soft)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hours .after{max-width:32em;margin:34px auto 0}
+</style>
+<section class="scene" id="ai">
+  <div class="stick">
+    <div class="hours">
+      <p class="eyebrow">The AI gap</p>
+      <h2>Everyone did the 7 hours. <span class="hl">Companies want the 136.</span></h2>
+      <div class="hnum"><span id="hval">0</span><small>hours</small></div>
+      <div class="hlabel" id="hlab">to understand what AI is</div>
+      <div class="track" aria-hidden="true"><i id="htrk"></i><b id="hdot"></b></div>
+      <div class="ticks" aria-hidden="true"><span style="left:2.6%">7</span><span style="left:50.4%">136</span><span style="left:100%">270</span></div>
+      <p class="lead after">Guess which one is on every resume :P <b>"Proficient in ChatGPT" doesn't get noticed anymore. "Cut our weekly report from 2 days to 3 hours with AI" does.</b></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:50px}
+.duo .gc{background:var(--paper);border:0;backdrop-filter:none;box-shadow:none}
+.tasks{margin-top:56px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">The catch nobody is fixing</p>
+    <h2 class="big rv">AI is making people <span class="hl">worse at their jobs.</span></h2>
+    <div class="duo">
+      <div class="gc rv"><strong>53%</strong><span>of companies see it happening to their people.</span></div>
+      <div class="gc rv"><strong>29%</strong><span>are doing anything about it.</span></div>
+    </div>
+    <p class="lead rv" style="margin-top:40px">And at the same time, a new kind of work is showing up. Companies are already hiring agent product managers, evaluation writers and people who sign off on what AI produces. <b>Checking AI's work is becoming a job of its own.</b></p>
+    <div class="rv tasks" id="taskbars"></div>
+    <p class="src rv" style="margin-top:12px">New tasks companies described, % of answers.</p>
+  </div>
+</section>
+
+<style>
+#degree{height:280vh;background:var(--bg)}
+.deg{width:min(1080px,100%);padding:0 max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
+.deg h2{font-size:clamp(30px,4.2vw,52px)}
+.dnum{white-space:nowrap;font-size:clamp(96px,13vw,180px);font-weight:800;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
+.dnum.low span{background:var(--y);border-radius:.06em;padding:0 .05em}
+.dcap{color:var(--soft);font-size:17px;margin-top:14px;max-width:24em}
+.india{opacity:clamp(0,calc((var(--p,1) - .62) * 6),1);transform:translateY(calc((1 - clamp(0,calc((var(--p,1) - .62) * 6),1)) * 24px))}
+@media(max-width:760px){.deg{grid-template-columns:minmax(0,1fr);gap:22px}.dnum{font-size:clamp(90px,28vw,140px)}}
+</style>
+<section class="scene" id="degree">
+  <div class="stick">
+    <div class="deg">
+      <div>
+        <p class="eyebrow">Degrees</p>
+        <div class="dnum" id="dnum"><span id="dval">45</span>%</div>
+        <p class="dcap" id="dcap">of companies in 2023 saw a degree as one of the best ways to judge your skills.</p>
+      </div>
+      <div>
+        <h2>Your degree won't get you the job. <span class="hl">It can still stop you</span> getting the interview.</h2>
+        <div class="india">
+          <p class="lead" style="margin-top:22px;font-size:19px">In India? Not so fast. I'm applying for roles myself, and recruiters still ask: regular or correspondence? Which college? What was your GPA?</p>
+          <p class="lead" style="font-size:19px"><b>Your degree gets you on the shortlist. It doesn't get you the job.</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#training{height:280vh;background:#fff}
+.tr{width:min(1080px,100%);padding:0 max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
+.tr h2{font-size:clamp(30px,4.2vw,52px)}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1vw,10px);max-width:440px}
+.dot{aspect-ratio:1;border-radius:50%;background:rgba(22,22,22,.07);transition:background .35s,transform .35s}
+.dot.on{background:#C9C5BC}.dot.on.c{background:var(--y);transform:scale(1.12)}
+.trcount{font-size:15px;color:var(--soft);margin-top:16px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.tr{grid-template-columns:minmax(0,1fr);gap:16px}.dots{max-width:190px;gap:5px}.tr h2{font-size:28px}.tr .lead{font-size:16px!important;margin-top:12px!important}.trcount{margin-top:8px;font-size:13px}}
+</style>
+<section class="scene" id="training">
+  <div class="stick">
+    <div class="tr">
+      <div>
+        <div class="dots" id="dots" role="img" aria-label="Of 100 workers, 64 need new skills by 2032 and 14 are unlikely to get any training"></div>
+        <p class="trcount" id="trc">64 of 100 workers will need new skills by 2032</p>
+      </div>
+      <div>
+        <p class="eyebrow">Training</p>
+        <h2>Out of 100 workers, <span class="hl">14 won't get the training</span> they need.</h2>
+        <p class="lead" style="margin-top:20px;font-size:19px">Only 14% of companies think training pays off within three months. So who do they train? The people they already rate. <b>Don't wait for your company. Put in 3 to 4 hours a week on a real problem from your job, and make sure your manager sees the result.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,82vw);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,18px) 30px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.fc{scroll-snap-align:start;background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 40px rgba(22,22,22,.06)}
+.fc h3{font-size:28px}
+.fc dt{font-size:14px;font-weight:700;color:var(--soft)}
+.fc dd{margin:4px 0 0;font-size:16px;line-height:1.5}
+.fc dl{margin:0;display:grid;gap:14px}
+.fc .move{background:var(--paper);border-radius:18px;padding:14px 16px}
+.ctrl{display:flex;gap:10px;justify-content:flex-end;max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(22,22,22,.08);font:600 20px Archivo,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.ctrl button:hover,.ctrl button:focus-visible{background:var(--y);outline:none}
+</style>
+<section class="sec" id="fields" style="background:var(--paper)">
+  <div class="wrap">
+    <p class="eyebrow rv">Your field</p>
+    <h2 class="big rv">Your job isn't disappearing. <span class="hl">The boring part of it is.</span></h2>
+    <p class="lead rv" style="margin-top:26px">What's shrinking and what's growing comes from the report. The last part of each card is how I'd move across.</p>
+  </div>
+  <div class="ctrl" style="margin-top:30px"><button type="button" id="prev" aria-label="Previous field">‹</button><button type="button" id="next" aria-label="Next field">›</button></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Fields"></div>
+</section>
+
+<style>
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:rgba(22,22,22,.06);margin-top:36px}
+.seg button{border:0;background:transparent;font:600 15px Archivo,system-ui,sans-serif;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-selected=true]{background:#fff;box-shadow:0 2px 10px rgba(22,22,22,.12)}
+.pstage{position:relative;margin-top:28px;border-radius:32px;overflow:hidden;background:var(--paper)}
+.pstage .blob{width:460px;height:460px;background:rgba(255,214,10,.5);right:-100px;top:-120px}
+.pcard{position:relative;margin:clamp(18px,3vw,36px);background:var(--glass);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:clamp(24px,4vw,44px);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.pcard h3{font-size:clamp(28px,3.4vw,42px)}
+.pcard .who{color:var(--soft);font-weight:600;margin-top:6px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px;margin-top:30px}
+.pgrid dt{font-weight:700;font-size:15px}
+.pgrid dd{margin:6px 0 0;font-size:17px;line-height:1.55}
+.pgrid .mine dt{background:var(--y);display:inline-block;padding:0 .3em;border-radius:4px}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="moves" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow rv">Your next move</p>
+    <h2 class="big rv">Where are you in your career? <span class="hl">Your move depends on it.</span></h2>
+    <div class="seg" role="tablist" aria-label="Career stage" id="seg"></div>
+    <div class="pstage"><div class="blob"></div><div class="pcard" id="pcard" role="tabpanel"></div></div>
+  </div>
+</section>
+
+<style>
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);margin-top:50px}
+.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+.steps li{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;font-size:17px}
+.steps li::before{counter-increment:s;content:counter(s);font-weight:800;font-size:22px}
+.cv{background:#fff;border-radius:20px;padding:18px 20px;margin:12px 0;font-size:16px;box-shadow:0 8px 30px rgba(22,22,22,.05)}
+@media(max-width:760px){.proof{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="proof" style="background:var(--paper)">
+  <div class="wrap">
+    <p class="eyebrow rv">How to prove it</p>
+    <h2 class="big rv">Don't show them you used AI. <span class="hl">Show them what you decided.</span></h2>
+    <div class="proof">
+      <div class="rv">
+        <h3 style="font-size:24px">Build something that shows how you think</h3>
+        <p style="margin-top:10px;color:var(--soft)">Anyone can build an app with AI in an afternoon now. The choices you made along the way are the proof.</p>
+        <ol class="steps">
+          <li><span><b>Pick a real problem you've noticed.</b> A slow process at college, a family shop losing orders, a gap from your internship.</span></li>
+          <li><span><b>Let real people try it,</b> even five. "3 of 5 stopped on day 2, so I changed this" beats any shiny demo.</span></li>
+          <li><span><b>Write down your decisions.</b> What you tried, what you dropped, and why. AI can't fake this part.</span></li>
+          <li><span><b>Be honest about what AI did.</b> "AI wrote the code. I chose the features and tested every output."</span></li>
+          <li><span><b>Show a result,</b> even a small one.</span></li>
+        </ol>
+      </div>
+      <div class="rv">
+        <h3 style="font-size:24px">Show you can check AI's work</h3>
+        <p style="margin-top:10px;color:var(--soft)">Not as a skill. As something that happened. Your real numbers only.</p>
+        <div class="cv">Reviewed AI-written reports before they went out, caught errors in [X]% of them, and set up a checklist the team now uses.</div>
+        <div class="cv">Tested an AI assistant's answers against the source material until they met the quality bar, before rollout.</div>
+        <h3 style="font-size:24px;margin-top:30px">In the interview</h3>
+        <p style="margin-top:10px">Keep one story ready for "Tell me about a time AI got it wrong." What it produced, how you checked, what was off, what you fixed, and the rule you set so it doesn't happen again. That last bit is the judgment they can't find.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{text-align:center;padding:clamp(110px,16vw,200px) 0 60px;background:#fff;position:relative;overflow:hidden}
+.end .blob{width:700px;height:700px;background:rgba(255,214,10,.4);left:50%;top:40%;transform:translate(-50%,-50%)}
+.end h2{font-size:clamp(36px,6vw,80px);line-height:1.08;position:relative}
+.end .lead{margin:30px auto 0;position:relative}
+.meta{max-width:760px;margin:90px auto 0;text-align:left;display:grid;gap:10px;position:relative;border-top:1px solid var(--line);padding-top:24px}
+.meta a{color:inherit;text-decoration-color:var(--y);text-decoration-thickness:2px}
+</style>
+<section class="end" id="end">
+  <div class="blob"></div>
+  <div class="wrap">
+    <h2 class="rv">Nobody at work is in charge of your growth.<br>Not your manager. Not HR. <span class="hl">Not even AI.</span></h2>
+    <p class="lead rv">You're the one project you can't delegate. So my question is, who's working on you? Follow Asim Aftab on LinkedIn, or @asimaaftab on Instagram, for the career advice nobody gives you straight.</p>
+    <div class="meta src">
+      <span>Source: World Economic Forum, <a href="https://www.weforum.org/reports/the-future-of-jobs-report-2027/">Future of Jobs Report 2027</a>, December 2026. The full report is free to read there.</span>
+      <span>It's a survey of 1,500+ companies with 500+ staff in 55 economies, run May to September 2026. It shows what big companies expect, not what will definitely happen, and doesn't cover small firms.</span>
+      <span>This is my own independent summary, not linked to or approved by the WEF. The India degree point is from my own experience, and the advice is mine. Charts are redrawn from the report's numbers.</span>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+const ease=t=>1-Math.pow(1-t,3);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add(reduce?'static':'js');
+if(reduce)document.documentElement.classList.add('nojs');
+
+$('hbars').innerHTML=[["Healthcare",17],["Education",18],["Tech and media",33],["Consulting",35],["Banking and finance",36]].map((r,i)=>`<div class="hb"><span>${r[0]}</span><div class="t"><div class="f${r[1]>30?' y':''}" style="--w:${r[1]/40*100}%;--s:${i*.08}"></div></div><b>-${r[1]}%</b></div>`).join('');
+const sk=(id,rows,hl)=>{$(id).innerHTML=rows.map((r,i)=>`<div class="skb"><span>${esc(r[0])}</span><div class="t"><div class="f${hl.includes(i)?' y':''}" style="--w:${r[1]/36*100}%;transition-delay:${i*80}ms"></div></div><b>${r[1]}%</b></div>`).join('')};
+sk('skillbars',[["Using AI on real work",33],["Understanding AI",33],["Creative thinking",23],["Cybersecurity",22],["Leadership and influence",21],["Analytical thinking",21],["Bouncing back and adapting",18],["Curiosity and learning",15]],[0,1]);
+sk('easybars',[["Programming",11],["Communication",7],["Design and UX",6],["Marketing and media",4]],[]);
+sk('taskbars',[["Making sense of AI's output",44],["Running AI tools and agents",30],["Building and feeding AI",28],["Checking AI's work",28]],[3]);
+$('taskbars').querySelectorAll('.f').forEach(f=>f.style.setProperty('--w',(parseFloat(f.style.getPropertyValue('--w'))*36/50)+'%'));
+const jobs=[["Using AI on real work","33%","AI and machine learning specialists, automation specialists, data analysts and scientists, data engineers"],["Understanding AI","33%","Pretty much every job, most visibly product managers, project managers and digital marketers"],["Creative thinking","23%","Product managers, digital marketing and strategy specialists, strategic advisors"],["Cybersecurity","22%","Security specialists, information security analysts, network professionals, DevOps engineers"],["Leadership and influence","21%","Project managers, organisational development specialists, sales and relationship managers"],["Analytical thinking","21%","Data and business intelligence analysts, risk specialists, actuaries, supply chain specialists"]];
+$('jobs').innerHTML=jobs.map(j=>`<div class="job rv"><h3><span>${esc(j[0])}</span><span>${j[1]}</span></h3><p>${esc(j[2])}</p></div>`).join('');
+
+const fields=[["HR and recruiting","HR professionals, recruiters, training specialists","Organisational development specialists","Learn people analytics and workforce planning. Volunteer to lead the AI rollout in your team."],["Marketing","Marketing and advertising professionals","Digital marketing and strategy specialists","Get comfortable with performance data and AI content tools. Show what your work earned, not just how it looked."],["Design","Graphic designers, UI and UX designers","Product managers","Move toward user research and product thinking. Let AI do the production, keep the judgment."],["Software","Web developers, software testers, app developers","Full stack, data, DevOps and AI engineers","Go broader into full stack and data, or deeper into AI systems. Testers can move into testing AI itself."],["Finance","Accountants, financial analysts, finance clerks","Risk specialists, business intelligence and data analysts","Pick up data tools and risk thinking. Be the one who explains the numbers, not the one who prepares them."],["Admin and operations","Administrative and executive assistants, data entry clerks","Automation specialists, project managers","Learn workflow automation and project management. Automate your own tasks first, then show people."],["Product and projects","Nothing here is on the shrinking list","Product managers, project managers, digital transformation specialists","Add AI product skills. The report names agent product managers as a job companies already hire for."]];
+$('rail').innerHTML=fields.map(f=>`<article class="fc"><h3>${esc(f[0])}</h3><dl><div><dt>Shrinking</dt><dd>${esc(f[1])}</dd></div><div><dt>Growing</dt><dd>${esc(f[2])}</dd></div><div class="move"><dt>How I'd move across</dt><dd>${esc(f[3])}</dd></div></dl></article>`).join('');
+const rail=$('rail'),step=()=>rail.querySelector('.fc').getBoundingClientRect().width+18;
+$('prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
+$('next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'})}});
+
+const ps=[["Freshers","Trying to get in",["What's happening","Companies say young talent matters more than ever (49% say so). But over 1 in 3 young workers are in jobs AI is already changing."],["Why it feels stuck","AI takes over entry-level tasks first. Nobody above you moves up, so no junior seat opens. Then the college and GPA filter cuts the list."],["What I'd do","Go for internships, apprenticeships and referrals instead of job portals. One real project with real users can beat a GPA you can't change."],["What to learn","AI basics first, about 7 hours. Then one real project in the field you want."]],["10 to 15 years in","Stay or switch?",["What's happening","59% of companies will redesign jobs and half will move their own people first. Switching industries is getting harder, and India is the toughest of the four countries the report compared."],["Why it feels stuck","Too expensive to be an easy hire, too specialised to switch cleanly. 6 in 10 ways out of a shrinking job mean starting in a new job family."],["What I'd do","Stay and upskill first. Get onto the AI or redesign project inside. If you do switch, change your role or your industry, never both at once."],["What to learn","Use AI on your own work and measure what changed. Then add whatever you're missing: tech, people or business skills."]],["Seniors in their 40s","Worried about the next cut",["What's happening","General and operations managers, admin managers and management analysts are all on the shrinking list."],["Why it feels stuck","Middle layers coordinate and report, and that's what AI and flatter teams absorb. A senior salary makes you a cost target, and few senior seats open outside."],["What I'd do","Move from coordinating work to owning results: a P&L, a transformation, a revenue number. Lead a team that works with AI. Build your network before you need it."],["What to learn","Leading AI-driven change, and setting the rules for how AI is used in your function."]],["CXOs","Replaced by an AI strategist?",["What's happening","Managing directors and chief executives are on the shrinking list. Strategic advisors and digital transformation specialists are growing."],["Why it feels stuck","My read: founders now get strategy from AI plus a small advisory team. Writing a strategy got cheap. Being accountable for it didn't."],["What I'd do","Move from writing the strategy to owning the judgment: board seats, fractional and advisory roles, overseeing how AI is used."],["What to learn","AI risk and governance, and how AI agents change the way a company runs."]]];
+$('seg').innerHTML=ps.map((p,i)=>`<button type="button" role="tab" id="tab${i}" aria-selected="${i===0}" data-i="${i}">${esc(p[0])}</button>`).join('');
+const show=i=>{const p=ps[i];$('pcard').innerHTML=`<h3>${esc(p[0])}</h3><p class="who">${esc(p[1])}</p><dl class="pgrid">${p.slice(2).map((d,k)=>`<div class="${k===2?'mine':''}"><dt>${esc(d[0])}</dt><dd>${esc(d[1])}</dd></div>`).join('')}</dl>`;$('seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i))};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0);
+
+let dh='';for(let i=0;i<100;i++)dh+=`<span class="dot${i>=50&&i<64?' c':''}"></span>`;$('dots').innerHTML=dh;
+const dots=[...$('dots').children];
+
+const scenes=[...document.querySelectorAll('.scene')];
+const counters=[...document.querySelectorAll('[data-c]')];
+const words=document.body.innerText.split(/\s+/).length,total=Math.max(1,Math.round(words/220));
+const setDots=n=>{dots.forEach((d,i)=>d.classList.toggle('on',i<n))};
+const chaps=[["top","Start"],["leaving","Nobody's leaving"],["hiring","Hiring slowed"],["churn","AI's real effect"],["skills","What's missing"],["ai","The AI gap"],["degree","Degrees"],["training","Training"],["fields","Your field"],["moves","Your move"],["proof","Prove it"],["end","The point"]].map(c=>[$(c[0]),c[1]]);
+const side=$('side');side.insertAdjacentHTML('beforeend',chaps.map((c,i)=>`<a href="#${c[0].id}" data-i="${i}"><span>${c[1]}</span></a>`).join(''));
+const sdots=[...side.querySelectorAll('a')];
+const placeDots=()=>{const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);sdots.forEach((d,i)=>d.style.top=(clamp(chaps[i][0].offsetTop/max,0,1)*100)+'%')};
+placeDots();addEventListener('resize',placeDots);addEventListener('load',placeDots);
+let idleT=0;const root=document.documentElement;
+const frame=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight,pp=max>0?clamp(scrollY/max,0,1):1;
+  $('sfill').style.height=(pp*100)+'%';
+  let cur=0;chaps.forEach((c,i)=>{if(c[0].offsetTop<=scrollY+innerHeight*.45)cur=i});
+  sdots.forEach((d,i)=>{d.classList.toggle('done',i<cur);d.classList.toggle('cur',i===cur)});
+  root.classList.toggle('atend',pp>.97);root.classList.remove('idle');clearTimeout(idleT);
+  if(pp<.97)idleT=setTimeout(()=>root.classList.add('idle'),1500);
+  $('prog').style.width=(pp*100)+'%';
+  $('left').textContent=pp>.985?'You made it :)':pp<.01?total+' min read':Math.ceil(total*(1-pp))+' min left';
+  if(reduce)return;
+  scenes.forEach(s=>{const r=s.getBoundingClientRect();const p=clamp(-r.top/Math.max(1,r.height-innerHeight),0,1);s.style.setProperty('--p',p.toFixed(4));s._p=p});
+  counters.forEach(c=>{const p=c.closest('.scene')._p;const[a,b]=c.dataset.r.split(',').map(Number);const v=+c.dataset.c*ease(seg(p,a,b));c.textContent=(c.dataset.pre||'')+v.toFixed(+(c.dataset.d||0))+'M'});
+  const ph=$('ai')._p;let hv,lab;
+  if(ph<.3){hv=7*ease(seg(ph,.05,.28));lab='to understand what AI is'}else if(ph<.62){hv=7+129*ease(seg(ph,.32,.6));lab='to start using it on real work'}else{hv=136+134*ease(seg(ph,.64,.85));lab='to get properly good at it'}
+  $('hval').textContent=Math.round(hv);$('hlab').textContent=lab;$('htrk').style.width=(hv/270*100)+'%';$('hdot').style.left=(hv/270*100)+'%';
+  const pd=$('degree')._p,t=ease(seg(pd,.12,.5)),dv=Math.round(45-22*t);
+  $('dval').textContent=dv;$('dnum').classList.toggle('low',dv<=23);
+  $('dcap').textContent=dv<=23?'in 2027. Half as many companies now see a degree as a top way to judge skills.':'of companies in 2023 saw a degree as one of the best ways to judge your skills.';
+  const pt=$('training')._p;const n=Math.round(64*ease(seg(pt,.08,.7)));setDots(n);
+  $('trc').textContent=pt>.72?'64 need new skills. The 14 in yellow probably won’t get any help.':n+' of 100 workers need new skills by 2032';
+};
+let raf=0;const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+if(reduce){setDots(64);$('hval').textContent='136';$('hlab').textContent='to start using it on real work (7 hours just to understand it, 270 to get good)';$('htrk').style.width='50.4%';$('hdot').style.left='50.4%';$('dval').textContent='23';$('dnum').classList.add('low');$('dcap').textContent='of companies in 2027 see a degree as a top way to judge skills, down from 45% in 2023.';$('trc').textContent='64 need new skills. The 14 in yellow probably won’t get any help.'}
+frame();
+const rv=[...document.querySelectorAll('.rv,#skillbars,#easybars,#taskbars')];
+if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
